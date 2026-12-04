@@ -1,14 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="VerityX">
-  <circle cx="32" cy="32" r="31.2" fill="#120C1A"/>
-  <circle cx="32" cy="32" r="28.6" stroke="#6E5A8A" stroke-width="0.9" opacity="0.9"/>
-  <polygon points="32.00,6.00 54.52,19.00 54.52,45.00 32.00,58.00 9.48,45.00 9.48,19.00" stroke="#C9B07A" stroke-width="0.7" opacity="0.55"/>
-  <polygon points="32.00,12.00 49.32,42.00 14.68,42.00" stroke="#6E5A8A" stroke-width="0.7" opacity="0.7"/>
-  <circle cx="32" cy="32" r="9.2" stroke="#C9B07A" stroke-width="0.6" opacity="0.4"/>
-  <path d="M49.32 22 L32 52 L14.68 22" stroke="#C9B07A" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="32" cy="6" r="1.05" fill="#C9B07A" opacity="0.8"/>
-  <circle cx="54.52" cy="19" r="1.05" fill="#C9B07A" opacity="0.55"/>
-  <circle cx="54.52" cy="45" r="1.05" fill="#C9B07A" opacity="0.55"/>
-  <circle cx="32" cy="58" r="1.05" fill="#C9B07A" opacity="0.8"/>
-  <circle cx="9.48" cy="45" r="1.05" fill="#C9B07A" opacity="0.55"/>
-  <circle cx="9.48" cy="19" r="1.05" fill="#C9B07A" opacity="0.55"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 65 290 290" fill="none" role="img" aria-label="VerityX">
+  <defs>
+    <radialGradient id="vxRoyal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7E1CD4"/>
+      <stop offset="72%" stop-color="#6A0DAD"/>
+      <stop offset="100%" stop-color="#4B0780"/>
+    </radialGradient>
+    <radialGradient id="vxCore" cx="45%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#7CFF9E"/>
+      <stop offset="55%" stop-color="#00FF41"/>
+      <stop offset="100%" stop-color="#00C832"/>
+    </radialGradient>
+  </defs>
+  <rect x="110" y="65" width="290" height="290" rx="22" fill="#050505"/>
+  <g stroke="#00FF41" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="255,72 374.5,141 374.5,279 255,348 135.5,279 135.5,141" stroke-width="8.5"/>
+    <circle cx="255" cy="210" r="82" stroke-width="4.5"/>
+    <polygon points="255,112 340,260 170,260" stroke-width="4.5"/>
+    <polygon points="255,308 170,160 340,160" stroke-width="4.5"/>
+    <g stroke-width="3.5">
+      <line x1="255" y1="72" x2="255" y2="166"/>
+      <line x1="255" y1="254" x2="255" y2="348"/>
+      <line x1="135.5" y1="141" x2="217" y2="188"/>
+      <line x1="293" y1="232" x2="374.5" y2="279"/>
+      <line x1="374.5" y1="141" x2="293" y2="188"/>
+      <line x1="217" y1="232" x2="135.5" y2="279"/>
+    </g>
+  </g>
+  <circle cx="255" cy="210" r="44" fill="url(#vxRoyal)" stroke="#8B2CF5" stroke-width="2.5"/>
+  <circle cx="255" cy="210" r="22" fill="#050505" stroke="#00FF41" stroke-width="2"/>
+  <circle cx="255" cy="210" r="17" fill="url(#vxCore)"/>
 </svg>

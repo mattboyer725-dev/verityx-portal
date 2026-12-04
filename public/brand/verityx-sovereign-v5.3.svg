@@ -1,0 +1,111 @@
+<svg id="verityxMasterSvg" viewBox="0 0 1200 420" width="1200" height="420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verityx Sovereign v5.3 Royal Unified Logo">
+            <defs>
+              <!-- Soft radial glow for the royal purple target ring -->
+              <radialGradient id="royalTargetGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#7E1CD4"/>
+                <stop offset="72%" stop-color="#6A0DAD"/>
+                <stop offset="100%" stop-color="#4B0780"/>
+              </radialGradient>
+
+              <!-- Crisp radial highlight for the inner green core circle -->
+              <radialGradient id="greenCoreGrad" cx="45%" cy="42%" r="55%">
+                <stop offset="0%" stop-color="#7CFF9E"/>
+                <stop offset="55%" stop-color="#00FF41"/>
+                <stop offset="100%" stop-color="#00C832"/>
+              </radialGradient>
+
+              <!-- Clip paths for clean split-color "X" in VERITYX -->
+              <!-- Upper-left to lower-right slash & upper-right to lower-left slash:
+                   Only the bottom-right quadrant/leg tip below the diagonal/center is Royal Purple (#6A0DAD) -->
+              <clipPath id="xBottomRightClip">
+                <polygon points="940,185 1040,185 1040,242 940,242"/>
+              </clipPath>
+              <clipPath id="xTopAndLeftClip">
+                <path d="M 910,120 L 1050,120 L 1050,185 L 940,185 L 940,242 L 910,242 Z"/>
+              </clipPath>
+            </defs>
+
+            <!-- Background Canvas Rect -->
+            <rect id="canvasBg" x="0" y="0" width="1200" height="420" fill="#050505"/>
+
+            <!-- LAYER 5: SUBTLE BACKGROUND PULSE WAVEFORM -->
+            <g id="layer-pulse-waveform" class="layer-visible" opacity="0.35">
+              <path d="M 0,215 L 70,215 L 92,215 L 104,192 L 116,238 L 128,162 L 140,256 L 152,202 L 164,215 L 430,215 L 444,215 L 454,200 L 464,226 L 474,185 L 485,232 L 496,215 L 1060,215 L 1076,215 L 1088,195 L 1100,234 L 1112,174 L 1124,246 L 1136,206 L 1148,215 L 1200,215" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <!-- LAYER 1: HEXAGONAL SENTINEL & PROTECTIVE SIGIL (MATRIX GREEN #00FF41) -->
+            <g id="layer-hexagon-sigil" class="layer-visible glow-green">
+              <!-- Outer Primary Hexagon (Center: 255, 210 | Radius: 138) -->
+              <polygon points="255,72 374.5,141 374.5,279 255,348 135.5,279 135.5,141" fill="none" stroke="#00FF41" stroke-width="8.5" stroke-linejoin="round"/>
+
+              <!-- Inner Protective Sigil Ring -->
+              <circle cx="255" cy="210" r="82" fill="none" stroke="#00FF41" stroke-width="4.5"/>
+
+              <!-- Interwoven Hexagram / Protective Shield Geometry -->
+              <polygon points="255,112 340,260 170,260" fill="none" stroke="#00FF41" stroke-width="4.5" stroke-linejoin="round"/>
+              <polygon points="255,308 170,160 340,160" fill="none" stroke="#00FF41" stroke-width="4.5" stroke-linejoin="round"/>
+
+              <!-- Radial Sentinel Spokes -->
+              <g stroke="#00FF41" stroke-width="3.5" stroke-linecap="round">
+                <line x1="255" y1="72" x2="255" y2="166"/>
+                <line x1="255" y1="254" x2="255" y2="348"/>
+                <line x1="135.5" y1="141" x2="217" y2="188"/>
+                <line x1="293" y1="232" x2="374.5" y2="279"/>
+                <line x1="374.5" y1="141" x2="293" y2="188"/>
+                <line x1="217" y1="232" x2="135.5" y2="279"/>
+              </g>
+            </g>
+
+            <!-- LAYER 2: ROYAL PURPLE TARGET RING (#6A0DAD) UNDER-LAYER + GREEN INNER CORE (#00FF41) -->
+            <g id="layer-target-nexus" class="layer-visible">
+              <!-- Royal Purple Under-Layer / Target Ring -->
+              <circle cx="255" cy="210" r="44" fill="url(#royalTargetGrad)" stroke="#8B2CF5" stroke-width="2.5" class="glow-purple"/>
+              <!-- Subtle dark separation ring between purple target and inner green core -->
+              <circle cx="255" cy="210" r="22" fill="#050505" stroke="#00FF41" stroke-width="2"/>
+              <!-- Inner Matrix Green Core Circle inside the Purple Ring -->
+              <circle cx="255" cy="210" r="17" fill="url(#greenCoreGrad)" class="glow-green"/>
+            </g>
+
+            <!-- LAYER 3: "VERITYX" WORDMARK WITH BOTTOM-RIGHT OF "X" IN ROYAL PURPLE (#6A0DAD) -->
+            <g id="layer-verityx-wordmark" class="layer-visible">
+              <!-- "VERITY" in Matrix Green (#00FF41) -->
+              <text x="455" y="214" fill="#00FF41" font-family="'JetBrains Mono', monospace" font-size="96" font-weight="800" letter-spacing="5" class="glow-wordmark-green">
+                VERITY
+              </text>
+
+              <!-- Base "X" in Matrix Green (#00FF41) -->
+              <text x="924" y="214" fill="#00FF41" font-family="'JetBrains Mono', monospace" font-size="96" font-weight="800" letter-spacing="5" class="glow-wordmark-green">
+                X
+              </text>
+
+              <!-- Bottom-Right Section of "X" overlaid cleanly in Royal Purple (#6A0DAD) -->
+              <g clip-path="url(#xBottomRightClip)" class="glow-wordmark-purple">
+                <text x="924" y="214" fill="#6A0DAD" font-family="'JetBrains Mono', monospace" font-size="96" font-weight="800" letter-spacing="5">
+                  X
+                </text>
+              </g>
+            </g>
+
+            <!-- LAYER 4: "S [HEX SIGIL 'O'] V E R E I G N" WORDMARK IN SLATE (#64748B) -->
+            <g id="layer-sovereign-wordmark" class="layer-visible">
+              <!-- "S" -->
+              <text x="462" y="286" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="44" font-weight="700">
+                S
+              </text>
+
+              <!-- Miniature Hexagonal Sigil acting as "O" (Center: 525, 271 | Radius: 24) -->
+              <g transform="translate(525, 271)">
+                <polygon points="0,-24 20.8,-12 20.8,12 0,24 -20.8,12 -20.8,-12" fill="none" stroke="#00FF41" stroke-width="2.2" stroke-linejoin="round" class="glow-green"/>
+                <polygon points="0,-15 13,7.5 -13,7.5" fill="none" stroke="#00FF41" stroke-width="1.4"/>
+                <polygon points="0,15 -13,-7.5 13,-7.5" fill="none" stroke="#00FF41" stroke-width="1.4"/>
+                <!-- Purple target ring & green inner core inside the 'O' sigil -->
+                <circle cx="0" cy="0" r="8" fill="#6A0DAD"/>
+                <circle cx="0" cy="0" r="3.5" fill="#00FF41"/>
+              </g>
+
+              <!-- "V E R E I G N" -->
+              <text x="568" y="286" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="44" font-weight="700" letter-spacing="14">
+                VEREIGN
+              </text>
+            </g>
+          </svg>
