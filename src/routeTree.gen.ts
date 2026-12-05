@@ -19,6 +19,7 @@ import { Route as PilotRouteImport } from './routes/pilot'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SourcesRouteImport } from './routes/sources'
+import { Route as StatusRouteImport } from './routes/status'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as WorkRouteImport } from './routes/work'
@@ -98,6 +99,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const SourcesRoute = SourcesRouteImport.update({
   id: '/sources',
   path: '/sources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatusRoute = StatusRouteImport.update({
+  id: '/status',
+  path: '/status',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -262,6 +268,7 @@ export interface FileRoutesByFullPath {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/sources': typeof SourcesRoute
+  '/status': typeof StatusRoute
   '/terms': typeof TermsRoute
   '/verify': typeof VerifyRoute
   '/work': typeof WorkRouteWithChildren
@@ -304,6 +311,7 @@ export interface FileRoutesByTo {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/sources': typeof SourcesRoute
+  '/status': typeof StatusRoute
   '/terms': typeof TermsRoute
   '/verify': typeof VerifyRoute
   '/api/$': typeof ApiSplatRoute
@@ -346,6 +354,7 @@ export interface FileRoutesById {
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/sources': typeof SourcesRoute
+  '/status': typeof StatusRoute
   '/terms': typeof TermsRoute
   '/verify': typeof VerifyRoute
   '/work': typeof WorkRouteWithChildren
@@ -390,6 +399,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/sources'
+    | '/status'
     | '/terms'
     | '/verify'
     | '/work'
@@ -432,6 +442,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/sources'
+    | '/status'
     | '/terms'
     | '/verify'
     | '/api/$'
@@ -473,6 +484,7 @@ export interface FileRouteTypes {
     | '/pricing'
     | '/privacy'
     | '/sources'
+    | '/status'
     | '/terms'
     | '/verify'
     | '/work'
@@ -516,6 +528,7 @@ export interface RootRouteChildren {
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   SourcesRoute: typeof SourcesRoute
+  StatusRoute: typeof StatusRoute
   TermsRoute: typeof TermsRoute
   VerifyRoute: typeof VerifyRoute
   WorkRoute: typeof WorkRouteWithChildren
@@ -601,6 +614,13 @@ declare module '@tanstack/react-router' {
       path: '/sources'
       fullPath: '/sources'
       preLoaderRoute: typeof SourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/status': {
+      id: '/status'
+      path: '/status'
+      fullPath: '/status'
+      preLoaderRoute: typeof StatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -869,6 +889,7 @@ const rootRouteChildren: RootRouteChildren = {
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   SourcesRoute: SourcesRoute,
+  StatusRoute: StatusRoute,
   TermsRoute: TermsRoute,
   VerifyRoute: VerifyRoute,
   WorkRoute: WorkRouteWithChildren,

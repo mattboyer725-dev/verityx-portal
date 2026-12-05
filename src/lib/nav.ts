@@ -37,7 +37,7 @@ export const FOOTER_GROUPS: { title: string; links: { href: string; label: strin
     links: [
       { href: "/core", label: "Ledger status" },
       { href: "/sources", label: "Sources & licences" },
-      { href: "/health/live", label: "Service health" },
+      { href: "/status", label: "Service health" },
     ],
   },
   {
