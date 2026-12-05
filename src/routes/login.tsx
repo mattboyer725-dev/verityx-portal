@@ -1,7 +1,8 @@
 import { createFileRoute, Link, Navigate, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { GROK_PROVIDERS, authClient, authEnabled, signIn } from "@/lib/auth/client";
+import { authClient, authEnabled } from "@/lib/auth/client";
+import { startSignIn, useSignInMethods } from "@/lib/auth/sign-in-methods";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
@@ -30,6 +31,7 @@ function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const methods = useSignInMethods();
 
   if (user && !busy) return <Navigate to={dest} replace />;
 
@@ -151,28 +153,32 @@ function Login() {
             {mode === "in" ? "Need a workspace? Register" : "Already registered? Sign in"}
           </button>
 
-          {authEnabled ? (
+          {!authEnabled ? (
+            <p className="mt-6 text-sm text-mute">Sign-in is disabled.</p>
+          ) : methods.length > 0 ? (
             <div className="mt-8">
               <p className="mb-3 text-center text-xs text-mute">Or continue with</p>
               <div className="space-y-2">
-                {GROK_PROVIDERS.map((p) => (
+                {methods.map((m) => (
                   <Button
-                    key={p.providerId}
+                    key={m.key}
                     type="button"
                     variant="ghost"
                     className="w-full"
-                    onClick={() =>
-                      signIn(p.providerId, { callbackURL: dest, errorCallbackURL: "/login" })
-                    }
+                    disabled={busy}
+                    onClick={() => {
+                      setError(null);
+                      startSignIn(m.key, { callbackURL: dest, errorCallbackURL: "/login" }).catch((err: unknown) =>
+                        setError(err instanceof Error ? err.message : "Sign-in failed"),
+                      );
+                    }}
                   >
-                    Continue with {p.label}
+                    Continue with {m.label}
                   </Button>
                 ))}
               </div>
             </div>
-          ) : (
-            <p className="mt-6 text-sm text-mute">Sign-in is disabled.</p>
-          )}
+          ) : null}
 
           <div className="mt-8 space-y-2 border-t border-line pt-6 text-sm">
             <Link to="/" className="block text-mute hover:text-paper">

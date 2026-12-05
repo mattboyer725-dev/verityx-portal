@@ -81,6 +81,17 @@ const grokIssuer = env("GROK_AUTH_ISSUER") ?? GROK_ISSUER_DEFAULT;
 const grokClientId = env("GROK_AUTH_CLIENT_ID") ?? PREVIEW_CLIENT_ID;
 const grokClientSecret = env("GROK_AUTH_CLIENT_SECRET") ?? PREVIEW_CLIENT_SECRET;
 
+/** True when VerityX's own Google OAuth client is configured. */
+export const googleSignInConfigured =
+  !authDisabled && Boolean(env("GOOGLE_CLIENT_ID") && env("GOOGLE_CLIENT_SECRET"));
+
+/**
+ * True when this app has its OWN broker client (`GROK_AUTH_CLIENT_ID`). Without
+ * it the broker buttons fall back to the shared preview client, which only
+ * works on `*.grok-sandbox.com` — so they are hidden on Vercel.
+ */
+export const brokerSignInConfigured = !authDisabled && Boolean(env("GROK_AUTH_CLIENT_ID"));
+
 /** True when federated sign-in is active (real auth is enforced). */
 export const authConfigured =
   !authDisabled && Boolean(grokClientId && grokClientSecret);
@@ -197,6 +208,9 @@ export const auth = betterAuth({
       trustedProviders: [
         ...GROK_PROVIDERS.map((p) => p.providerId),
         GATE_PROVIDER_ID,
+        // Google verifies the address, so a Google sign-in with the same email
+        // as an existing email/password workspace joins that account.
+        "google",
       ],
       // X's synthetic email is never "verified", so don't gate linking on the
       // local user's email-verified state.
@@ -212,6 +226,23 @@ export const auth = betterAuth({
 
   // Local email/password — toggled only via `./email-password` (not a plugin).
   ...(emailAndPasswordEnabled ? { emailAndPassword: { enabled: true } } : {}),
+
+  // VerityX's own Google sign-in (Google Cloud OAuth client owned by the app,
+  // consent screen says "VerityX"). Off until GOOGLE_CLIENT_ID and
+  // GOOGLE_CLIENT_SECRET are set. Redirect URI to register with Google:
+  //   <BETTER_AUTH_URL>/api/auth/callback/google
+  ...(googleSignInConfigured
+    ? {
+        socialProviders: {
+          google: {
+            clientId: env("GOOGLE_CLIENT_ID") as string,
+            clientSecret: env("GOOGLE_CLIENT_SECRET") as string,
+            // Always show the account chooser so the visitor can pick or switch accounts.
+            prompt: "select_account" as const,
+          },
+        },
+      }
+    : {}),
 
   // `__Host-` prefixed cookies: the browser REFUSES any same-named cookie that
   // carries a `Domain` attribute, so a sibling `*.grok.me` app cannot "toss" a

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { UserButton } from "@/lib/auth/gates";
-import { GROK_PROVIDERS, authEnabled, signIn } from "@/lib/auth/client";
+import { startSignIn, useSignInMethods } from "@/lib/auth/sign-in-methods";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import {
   ACCESS_MATRIX,
@@ -129,11 +129,12 @@ function AdminSignIn() {
   const queryClient = useQueryClient();
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const methods = useSignInMethods();
 
   async function oauth(providerId: string) {
     setErr("");
     try {
-      await signIn(providerId, { callbackURL: "/admin", errorCallbackURL: "/admin" });
+      await startSignIn(providerId, { callbackURL: "/admin", errorCallbackURL: "/admin" });
     } catch (e) {
       setErr(
         e instanceof Error
@@ -172,14 +173,14 @@ function AdminSignIn() {
           Sign in as owner
         </Link>
         <div className="vx-stack" style={{ marginTop: "0.75rem" }}>
-          {GROK_PROVIDERS.map((p) => (
+          {methods.map((p) => (
             <button
-              key={p.providerId}
+              key={p.key}
               type="button"
               className="vx-btn vx-btn-ghost"
               style={{ width: "100%" }}
               disabled={busy}
-              onClick={() => void oauth(p.providerId)}
+              onClick={() => void oauth(p.key)}
             >
               Continue with {p.label}
             </button>
